@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.vue';
+
+@theme {
+    --font-sans: 'Trebuchet MS', 'Arial Black', 'Segoe UI', sans-serif;
+    --color-ink: #111111;
+    --color-cream: #fdfbf4;
+    --color-offwhite: #fdfbf4;
+    --color-lemon: #fde047;
+    --color-mint: #fdfbf4;
+    --color-sky: #fdfbf4;
+    --color-pink: #fdfbf4;
+    --color-orange: #fdfbf4;
+    --sidebar-width: 18rem;
+    --push-duration: 300ms;
+    --push-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+    body {
+        @apply bg-[var(--color-offwhite)] text-[var(--color-ink)] font-sans;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-black uppercase tracking-tight;
+    }
+}
+
+@layer components {
+    .neo-shell {
+        @apply min-h-screen bg-[var(--color-offwhite)];
+    }
+
+    .neo-panel {
+        @apply border-4 border-black bg-[var(--color-offwhite)] shadow-[10px_10px_0_0_#111111];
+    }
+
+    .neo-card {
+        @apply rounded-none border-4 border-black bg-[var(--color-offwhite)] p-5 shadow-[8px_8px_0_0_#111111];
+    }
+
+    .neo-card-yellow {
+        @apply rounded-none border-4 border-black bg-[var(--color-lemon)] p-5 shadow-[8px_8px_0_0_#111111];
+    }
+
+    .neo-card-blue,
+    .neo-card-green,
+    .neo-card-pink {
+        @apply rounded-none border-4 border-black bg-[var(--color-offwhite)] p-5 shadow-[8px_8px_0_0_#111111];
+    }
+
+    .neo-button {
+        @apply inline-flex items-center justify-center border-4 border-black bg-[var(--color-lemon)] px-4 py-2 text-sm font-black uppercase tracking-wide shadow-[4px_4px_0_0_#111111] transition hover:-translate-y-0.5 hover:bg-[var(--color-offwhite)] hover:shadow-[6px_6px_0_0_#111111];
+    }
+
+    .neo-button-secondary,
+    .neo-button-danger {
+        @apply inline-flex items-center justify-center border-4 border-black bg-[var(--color-offwhite)] px-4 py-2 text-sm font-black uppercase tracking-wide shadow-[4px_4px_0_0_#111111] transition hover:-translate-y-0.5 hover:bg-[var(--color-lemon)] hover:shadow-[6px_6px_0_0_#111111];
+    }
+
+    .neo-input {
+        @apply w-full border-4 border-black bg-[var(--color-offwhite)] px-4 py-3 font-semibold outline-none focus:bg-[var(--color-lemon)];
+    }
+
+    .neo-badge {
+        @apply inline-flex items-center border-2 border-black bg-[var(--color-offwhite)] px-3 py-1 text-xs font-black uppercase;
+    }
+
+    .neo-table {
+        @apply w-full border-collapse;
+    }
+
+    .neo-table th {
+        @apply border-4 border-black bg-[var(--color-lemon)] px-4 py-3 text-left text-xs font-black uppercase;
+    }
+
+    .neo-table td {
+        @apply border-4 border-black bg-[var(--color-offwhite)] px-4 py-3 align-top font-semibold;
+    }
+
+    .neo-link {
+        @apply block border-4 border-black bg-[var(--color-offwhite)] px-4 py-3 font-black uppercase shadow-[4px_4px_0_0_#111111] transition hover:-translate-y-0.5 hover:bg-[var(--color-lemon)];
+    }
+
+    .neo-link-active {
+        @apply bg-[var(--color-lemon)];
+    }
+
+    .neo-link-idle {
+        @apply bg-[var(--color-offwhite)];
+    }
+
+    .push-sidebar,
+    .push-sidebar-main {
+        transition-property: transform;
+        transition-duration: var(--push-duration);
+        transition-timing-function: var(--push-ease);
+        will-change: transform;
+        transform: translate3d(0, 0, 0);
+    }
+
+    .push-sidebar-overlay {
+        transition-property: opacity;
+        transition-duration: var(--push-duration);
+        transition-timing-function: var(--push-ease);
+        will-change: opacity;
+    }
+
+    .push-sidebar-main.is-sidebar-open {
+        transform: translate3d(var(--sidebar-width), 0, 0);
+    }
+}
+
+@media (min-width: 768px) {
+    .push-sidebar-main,
+    .push-sidebar-main.is-sidebar-open {
+        transform: translate3d(0, 0, 0);
+    }
+}
